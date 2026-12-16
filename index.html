@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vault">
+<meta name="theme-color" content="#16204a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="apple-touch-icon" href="app-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAA3VSURBVHhe7d39c1TVGQdw/yNrrbWWUqQUKYXISyAhhJCEQJAXeVFiEGgbaKxQO7SgldRSRIug5IUg6IgWKFRGtFQLtoF2RBEtRZnRVqRTmTpP57m79+25Z7N37+4hz3P2+c58Jz9lyc79cOfsOWfPvenmJXDnzUugK9FF0HVLit6aorfRLkz29hS9o1gXhB1VQken7BjatmTHpui4FB1vamu8E1J0YopOwjYP35oSO8Vv0/CdlqK1hdoYdma+N+UBw1eiXQxwi6FfJb0Vuyjer5HeRnsPwNdJbzf0G9iFYe8w9JvRtocdVaDf8rsg7GhDv23oGNI75yc7lvQ7ho6Ltg3gu4aOJ70LOy/eCaTfo20FmEj6fUMnYVvCTja0JtrmsHcX6BS/c8NONXQabRPAdNJaQ2dg54SdGakHWjErZhcwJ0EbICtmxSwFcxy0AbJiVsySMNcFoA2QFbNiloY5BxpnKxSzYnYAswfam35TzIrZAcx1jQbQilkxS8VcT0ErZsUsGXMMtGJWzNIxB6AVs2J2AbMRtGJWzKZKwJwArZgVs6lSMM+KglbMitlUSZgD0IpZMZsqDbMHOr9nWTErZvGYjaAVs2KWirmBglbMilky5obZEdCKWTFLxxyAVsyK2QXMRtCKWTFLxZwArZgVs2TMs6OgFbNilo45AK2YFbMLmD3Q+cNfFLNiTlQa5iRoxayYBWNujIFWzIpZOOYQtGJWzA5gzoFeCF2KWTG7gNkImkJWzIpZCubGBgKaQlbMilkS5jlR0BSyYi4d84pugAc2ATzcA7BrP8CuQYBTZwBOnw175izAM4O5bt4O0LkJYPUmxVwJzAFoClkxp8fcsQng4FGAT/4FZeXzawCv/AGge6tizorZA+2djq+YS8JcKcSFgrh/l8etmNNjNoJWzIUxb3naHuJCQdy9BwFq5yvmYpibKGjFbMa8vBtg6DyldmOD/5Ee2pJErJhDzDHQijmJuX4lwKFXKa2RzZ/OACxerZhNmAPQijmJedsegKvXKCce+eI6QN9BgBnzFXMUcwhaMQeYJy8EOPEmJcQz774P0LJMMRcETSFXG+bpS0d+rFxqProCsGKdYsbOjYKmkKsNc9tagMtXKBcZwZmQ9Y8o5rmz8qAp5GrDjLMYXMfLpWTbzurG7IHOP1a4ajGv2Zz7kOVKnt1XvZiNoKsJMw4zXLgz02zcUp2YmynoasKMsxkXL1EKlcn59wFePJLbgLSzF+DBjWF/+RTA7kGA/YcAzr1Df7MyuX4dYGln9WGOga4mzDjPXOkFE0T8xG6AeatK2zU3dxnA4zsB3j5LX7G8fHgJoH5edWEOQFcbZlw0qVRwO2j7msrsZ25eltuUVKkcOV5dmJOgqwAzzmhU4kMg7q3Y2GNnc37HhsoNRx59IgnZVcxx0FWAGcfNlZhrfuVVgKntdjBH92Zsf4b+y6UHx9NtS6sDc0sAugowV2qo8WTvjf3aFC6Y4MJJOTnwUnVgzoFeEIKmiF3CjHfncvYy4zAFvzJ1IzH7y9kr1wF8Wsbf7t+lXcccA00Ru4S53LszYv7B5pHB7Lf9vty+jaw5etx9zC31edAUsWuYy707P/bUyGL227k+d7fNmlVr3cbsgR5VALQrmLE9Zdyd8QMgB8z+yl/PTvoXps/rp5KQXcJcELRLmGvKuDvjYsmNmM1Ii9nv4eP0L02fjrXuYm41gXYJMx4zsP5ReknTBcfNrR38MONyNq4AZv2QuHfAXcwJ0K5hxr6ccYl78GWemP2Vvx276F+cLu9dcBdzDLSLmLFZFlLw7ty4gi9mbDl36fYlbmIOQLuKeXEXvZTpgndnzpj9vRlPZrxLP/4rNzHHQTuGGbujj17KdJmDd2fmmLGzMt6lT7zmJuYQtIOY8eTP0+fopSwe3D0nAbPfQ4fpOygeXEqnkF3API+CppAlY65dmm1XHW7Kl4IZ2/0IfQfpsr7bPcwx0BSyZMxYPNY2S+79oRzMuDejoTXb6uH2He5hnleXB00hS8eMxTOaSw3OiEjC7O/LeOs0fSfF09vvHmYP9GgDaApZGmZsz256CYvn2MkkZO6YsTszzHb8/ph7mI2gKWSJmPExEM+9QC9h8eCxtdIw4yLJLx6j76R4/nzaPcxtFDSFLBUzPsckywrhr3fLw4zteoi+k+K5cME9zDHQFLJkzFh8nkmp+ek2eZixi1fQd1I8OH/tGuYANIUsHTM2y5kbeG6GNMzYlnb6TtLFNcwFQUvHjMX55AOHc/uZj7wGcOZcrh9cyn3zw7SlFM/UkIbZ32j05Zfx9/LZZwAfXwG4fBngr0MAQ0MAr78BcOw4wJGjAH397mE2gnYBM+6Sy5LaBTIxY7PENczzKWhXMGcFLRVzuaBdwRwD7RLmskALxIwbjbLENcwBaNcwZwYtFDOu+GWJa5g90GMIaApZIuZyQVPE3DFXArQLmBOgKWSpmHFzfpZIxVwuaFcwL4iCppAlY8YNRllCEUvBXA5olzAHoClk6ZgrCVoC5qygXcOcA92WBC0dc6VAS8GMS9hZ4hpmI2gXMOPydZZIxVw2aEcwt88koF3BXC5oaZjLAu0Q5hhoaZg7N+X2a0SLD+PxmyV79pmLj0or2gGA51IUTy4q1t5o+83FvRjRZkl/H8BAgf7kx/IwB6ClYcYiYI29IGppmD3QYwloCpkjZhxmKGi7QdDSMCdAU8hcMeNYWUHbzT4ELQzzwihoCpkzZgVtP1HQFDJXzAFoCpk7ZmzWD36adPFBU8icMRcEzR0zTsspaLtB0BQyd8xG0BIwK2j7MYHmjvkeCloKZgVtPxS0BMwx0JIwK2j7iYKWgjkALQ2zgrYfH7QkzB7ocVHQBsgcMeN3/xS03SBoaZjjoA2QuWJW0PYzGAUtBPOiALQBMmfMHuh99BJoKpkAtCDMAWgKmTtm/O6fgrYbD7QwzAVBc8esoO1nsFce5kUzDKAlYMbiPmWNvfigKWLOmBdT0FIw47dKFLTdIGiKmDvmGGhJmBW0/RQCzRlzAFoaZgVtPybQ3DF7oMcT0BIwSwP9zrvX4PTb//Z+SgkFLQFzArQUzBJAX/zwP9D18N/hrqknE12z4RwM/e0q/RVWiYKWgnlJFLQkzNxBHzr8MUyueyMBmfY3v70IX1wnR+8ziQ9aEuYAtDTMeGYGV9AHXrqcgDtct/a8R1+CRRC0NMwhaGGYuYLGYUaaOzMtjq+5Zb8PWhDmHOjWOGgJmPEkI46gO9YNJbCmaVP7W/SlRjweaGGYl1LQUjBzBI1jYQq1lF7+6L/0JUc0UdAUMlfMS2sjoCVhxuLxW5yCsxYUaSk9cfIT+pIjGh80hcwZcwBaGmY8KJEb6FI/DNI+vecD+pIjGgRNIXPH7IGeQEBLwMwR9B/f/DSBtJTiVB+nmEBTyNwwJ0BLwcwR9NXP/5dAWkq5rSJS0BQyR8z3RkFLwswRNAZnKyjUNMWpPm6JgqaQuWIOQEvDzBV01mHHs/3/oC814vFBU8icMZtBC8CMp+VzBI352dbzCbDDdXnnX+hLsAiCppC5Y06CFoKZM2gcS+PmIwrXVMTMbf7Zz/MG0NwxL4uBFoSZM2g/OGsxvfFUAjEWx8wchxnRUNASMIeghWH2QA/QS8AzuE9j4Pl/evPM+JPjvg1ToqClYA5AS8OMT5vCB/Bo7MUHLQmzB3oiAU0hc8SMj0tT0HaDoKVhXjadgKaQuWJW0PZDQVPIHDEvj4KmkDljVtD2EwVNIXPFHICmkLljVtD244OmkDljLgiaO2Z8vLCCthsETSFzx2wELQGzgrafA3vlYV5BQUvBrKDth4KWgDkGWhJmBW0/UdBSMAegpWHG7lXQVuODloTZAz0JQQvDPENBWw+CloY5B7o5BE0hc8U8Y46Cth0KmkLmiHllFDSFzBmzgrafKGgKmSvmldPyoClk7pgVtP34oClkzpgLguaOeaaCth4ETSFzx2wELQGzgrafgwbQ3DHfR0FLwayg7YeCloA5BloSZgVtP1HQUjAHoKVhxvYqaKvxQUvC7IGuiYIWgrlOQVsPgpaGOQ5aEGYFbT8x0AbIHDHfH4AWhtkD3U8vgaaSCUAbIHPFnABNEXPFXNeooG3HA22AzBlzDDRFzBlzvYK2HgRNIXPHfP/UPGiKmDtmBW0/LxhAc8c8LGjOmBW0/VDQEjAXBM0ds4K2nyhoKZhXmUBLwIzd0A3Q1z98+4u1D2AgRfel6GC0vcWLx9WmKX77ulhxI1Gx4pi4WBGx35//SB7mBGgpmGeRNmBnxzubtJG2AWAOaZOhc7GzwjYb2hJtfdjow98lPgheGuYYaMWcrGKWhTkArZiTVczyMHugp/igFbNiFo45BK2YFbMDmDs80E0haApZMSermPlijoGmkBVzsoqZN+aOKXnQFLJiTlYx88dcELRiVswSMRtBK2bFLBXzAxS0YlbMkjHHQCtmxSwdcwBaMStmFzB7oKdR0IpZMQvFnAStmBWzYMydMdCKWTELxxyCVsyK2QHMAWjFrJhdwGwETSErZsUsBXPn3QQ0hayYFbMkzKujoClkxayYpWEOQFPIilkxS8Tsga41gFbMilkiZiNoxayYpWJ+kIJWzIpZMuYYaMWsmKVjDkArZsXsAuYQtGJWzIZKw5wD3RiCppAVs2KWhHlNFDSFrJgVszTMa2ryoClkxayYJWL2QM80gFbMilkiZiNoxayYpWJeWwPwf/tzOqQZqDOgAAAAAElFTkSuQmCC">
+<title>Password Vault</title>
+<style>
+:root{--navy:#16204a;--navy2:#2a2f7a;--blue:#2f6bff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f3f5f9;--card:#fff;--green:#16a06a;--greenS:#e3f6ed;--amber:#d97706;--amberS:#fdf3e1;--red:#dc2626;--redS:#fde8e8;
+--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
+.hidden{display:none!important}
+/* ---- lock / start ---- */
+#lock{position:fixed;inset:0;background:linear-gradient(160deg,#141c45,#3b2a8f 70%,#5b3fc4);color:#fff;display:flex;flex-direction:column;align-items:center;padding:calc(var(--st) + 48px) 24px calc(var(--sb) + 24px);overflow:auto}
+.appicon{width:84px;height:84px;border-radius:22px;background:linear-gradient(145deg,#4f7bff,#7b4dff);display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#lock h1{margin:18px 0 4px;font-size:28px}
+#lock .tag{opacity:.8;margin:0 0 26px;text-align:center}
+.lockcard{width:100%;max-width:420px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:20px;backdrop-filter:blur(10px)}
+.lockcard h2{margin:0 0 6px;font-size:20px}
+.lockcard p{margin:0 0 14px;opacity:.85;font-size:14px}
+.field{width:100%;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.95);margin-bottom:10px;outline:none}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;text-align:center}
+.btn.light{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);margin-top:10px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:var(--redS);color:var(--red)}
+.err{color:#ffd1d1;font-size:14px;min-height:20px;margin:2px 0 8px}
+.links{margin-top:16px;display:flex;flex-direction:column;gap:10px;align-items:center;font-size:14px}
+.links button{color:#cfd8ff;text-decoration:underline}
+.feat{list-style:none;padding:0;margin:22px 0 0;max-width:420px;width:100%;font-size:14px;opacity:.9}
+.feat li{padding:5px 0 5px 26px;position:relative}.feat li:before{content:"\2713";position:absolute;left:4px;color:#9fe3c1}
+/* ---- main ---- */
+#main{min-height:100%;padding-bottom:calc(var(--sb) + 74px)}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:calc(var(--st) + 10px) 16px 12px}
+.toprow{display:flex;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:26px}
+header .sub{opacity:.7;font-size:13px}
+.search{margin-top:10px;width:100%;padding:11px 14px 11px 38px;border-radius:12px;border:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13l4 4'/%3E%3C/svg%3E") 12px 50% no-repeat;outline:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;white-space:nowrap}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.banner{margin:10px 16px 0;padding:10px 12px;border-radius:12px;background:var(--amberS);color:#7a4a05;font-size:13px;display:flex;gap:8px;align-items:center}
+.banner button{margin-left:auto;font-weight:600;color:var(--amber);white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 16px 0}
+.stat{background:#fff;border-radius:14px;padding:10px 12px;border:1px solid var(--line)}
+.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
+.list{margin:12px 16px;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-bottom:1px solid #f0f1f4;width:100%;text-align:left}
+.row:last-child{border-bottom:0}.row:active{background:#f5f7ff}
+.row .t{flex:1;min-width:0}.row .t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t span{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.star{color:#f5b301;font-size:18px}
+.empty{text-align:center;color:var(--muted);padding:40px 20px}
+.logo{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-weight:700;color:#fff;overflow:hidden;font-size:15px;letter-spacing:-.3px}
+.logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.logo.big{width:64px;height:64px;border-radius:16px;font-size:22px}
+.logo svg{width:55%;height:55%}
+.logo svg.gl{width:66%;height:66%}
+.btn svg.bi{width:22px;height:22px;vertical-align:-5px;margin-right:8px}
+.ms{background:#fff;border:1px solid var(--line)}
+.ms i{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:52%;height:52%}
+.ms i b{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 0 calc(var(--sb) + 6px)}
+nav button{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--muted);gap:2px;min-width:64px}
+nav button.on{color:var(--blue)}
+nav svg{width:24px;height:24px}
+nav .add{background:var(--blue);color:#fff;width:52px;height:52px;border-radius:50%;justify-content:center;margin-top:-22px;box-shadow:0 6px 16px rgba(47,107,255,.4);min-width:0}
+/* ---- sheets ---- */
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(10,15,35,.45);display:flex;align-items:flex-end}
+.panel{background:var(--bg);width:100%;max-height:92%;border-radius:20px 20px 0 0;overflow:auto;padding:8px 16px calc(var(--sb) + 20px);animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px)}to{transform:none}}
+.grab{width:40px;height:5px;border-radius:3px;background:#cfd3dc;margin:4px auto 10px}
+.phead{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.phead h2{margin:0;font-size:21px;word-break:break-word}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:#efeafd;color:#6d3fd6;margin-top:4px}
+.pill.s2{background:var(--greenS);color:var(--green)}.pill.s1{background:var(--amberS);color:var(--amber)}.pill.s0{background:var(--redS);color:var(--red)}
+.box{background:#fff;border-radius:14px;border:1px solid var(--line);margin-bottom:12px;overflow:hidden}
+.item{padding:11px 14px;border-bottom:1px solid #f0f1f4;display:flex;align-items:center;gap:8px}
+.item:last-child{border-bottom:0}
+.item .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.item .v{word-break:break-all}
+.item .grow{flex:1;min-width:0}
+.ib{width:38px;height:38px;border-radius:10px;background:#f1f4fb;display:grid;place-items:center;color:#334}
+.ib svg{width:19px;height:19px}
+.code{font:600 28px/1 ui-monospace,Menlo,monospace;color:var(--blue);letter-spacing:2px}
+.ring{width:34px;height:34px}
+.notes{white-space:pre-wrap;word-break:break-word}
+.small{font-size:13px;color:var(--muted)}
+.btnrow{display:flex;gap:10px}.btnrow .btn{flex:1}
+label.lb{display:block;font-size:13px;color:var(--muted);margin:12px 2px 5px}
+.in{width:100%;padding:12px;border-radius:11px;border:1px solid #d6dae3;background:#fff;outline:none}
+.in:focus{border-color:var(--blue)}
+textarea.in{min-height:80px;resize:vertical}
+.inrow{display:flex;gap:8px;align-items:center}
+.meter{display:flex;gap:4px;margin-top:6px}.meter i{flex:1;height:5px;border-radius:3px;background:#e5e7eb}
+.toggle{display:flex;align-items:center;justify-content:space-between;padding:12px 2px}
+.toggle input{width:22px;height:22px}
+#toast{position:fixed;left:50%;bottom:calc(var(--sb) + 90px);transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+.busy{position:fixed;inset:0;z-index:50;background:rgba(10,15,35,.5);display:grid;place-items:center;color:#fff;font-weight:600}
+.spin{width:36px;height:36px;border:4px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.help h3{margin:16px 0 6px;font-size:16px}.help p,.help li{font-size:14px;color:#374151}
+.tools .item{cursor:pointer}
+</style>
+</head>
+<body>
+<!-- Password Vault for phones. Works offline: this page has no network code and the security policy above blocks all connections. -->
+<div id="lock"></div>
+<div id="main" class="hidden"></div>
+<div id="toast"></div>
+<input type="file" id="filepick" class="hidden">
+<input type="file" id="logopick" accept="image/*" class="hidden">
+<script>
+"use strict";
+const BRANDS = [["wifi|wi-fi|wlan|router|ssid|hotspot","#0EA5B7","","g:Wifi"],
+["papercut|paper cut","#3BA55C","","PC"],
+["printer|scanner|copier","#64748B","","g:Print"],
+["pyramidg2|pyramid g2|pyramid","#1E3A8A","","PG"],
+["nitro|gonitro","#E2231A","","N"],
+["hik-connect|hikconnect|hikvision|hik","#E60012","","HIK"],
+["arlo","#00A79D","","a"],
+["adt","#0061AA","","ADT"],
+["rand vision|randvision","#1F2937","","RV"],
+["universal credit|dwp","#00703C","","UC"],
+["land registry|landregistry|hmlr","#00857E","","LR"],
+["home connection|homeconnection","#E05A1B","","HC"],
+["surveymonkey|survey monkey","#00BF6F","","SM"],
+["horizon","#1E40AF","","H"],
+["docusign","#FFCC22","#111111","D"],
+["trello","#0079BF","","T"],
+["atlassian|jira|confluence","#0052CC","","J"],
+["mailchimp","#FFE01B","#111111","M"],
+["teamviewer","#0E8EE9","","TV"],
+["anydesk","#EF443B","","AD"],
+["wordpress","#21759B","","W"],
+["ionos|1and1","#003D8F","","IO"],
+["123-reg|123reg","#E4002B","","123"],
+["unifi|ubiquiti","#006FFF","","U"],
+["tp-link|tplink","#4ACBD6","#111111","TP"],
+["netgear","#3D2F8F","","N"],
+["lenovo","#E2231A","","L"],
+["samsung","#1428A0","","S"],
+["sophos","#0050CC","","S"],
+["norton","#FFC700","#111111","N"],
+["mcafee","#C01818","","M"],
+["eset","#0096A1","","E"],
+["kaspersky","#006D5C","","K"],
+["nhs","#005EB8","","NHS"],
+["royal mail|royalmail","#E2001A","","RM"],
+["dhl","#FFCC00","#D40511","DHL"],
+["fedex","#4D148C","","FX"],
+["ups","#351C15","#FFB500","UPS"],
+["rightmove","#00DEB6","#111111","R"],
+["zoopla","#8046F1","","Z"],
+["indeed","#2164F3","","i"],
+["experian","#1D4F91","","E"],
+["equifax","#9E1B32","","E"],
+["clearscore","#1A1A1A","","CS"],
+["o2","#0019A5","","O2"],
+["sky","#0072C9","","sky"],
+["virgin","#E10A0A","","V"],
+["british gas|britishgas","#0099D8","","BG"],
+["octopus","#E5007E","","O"],
+["dvla","#1D70B8","","DV"],
+["council","#1D70B8","","g:Home"],
+["mailbox|webmail|roundcube","#2F6BFF","","g:Mail"],
+["gmail|google","#EA4335","","G"],
+["youtube","#FF0000","","YT"],
+["outlook|hotmail|live\\.com","#0078D4","","O"],
+["teams","#5B5FC7","","T"],
+["onedrive","#0364B8","","OD"],
+["sharepoint","#038387","","S"],
+["microsoft|office|o365|m365|office365|azure|windows|xbox","ms","",""],
+["apple|icloud|itunes","#1D1D1F","","A"],
+["facebook|fb\\.com|messenger","#1877F2","","f"],
+["instagram","#E1306C","","IG"],
+["whatsapp","#25D366","","W"],
+["linkedin","#0A66C2","","in"],
+["twitter|x\\.com","#000000","","X"],
+["tiktok","#111111","","TT"],
+["snapchat","#FFFC00","#111111","S"],
+["amazon|aws","#232F3E","#FF9900","a"],
+["ebay","#E53238","","eb"],
+["paypal","#003087","","P"],
+["netflix","#E50914","","N"],
+["spotify","#1DB954","","S"],
+["dropbox","#0061FF","","D"],
+["zoom","#2D8CFF","","Z"],
+["slack","#4A154B","","S"],
+["canva","#00C4CC","","C"],
+["adobe","#FA0F00","","A"],
+["github","#181717","","GH"],
+["sap","#0FAAFF","","SAP"],
+["xero","#13B5EA","","X"],
+["sage","#00D639","","S"],
+["quickbooks|intuit","#2CA01C","","QB"],
+["hmrc|gov\\.uk","#1D70B8","","GOV"],
+["hsbc","#DB0011","","H"],
+["barclays","#00AEEF","","B"],
+["lloyds","#006A4D","","L"],
+["natwest","#5A287D","","N"],
+["santander","#EC0000","","S"],
+["monzo","#FF4F40","","M"],
+["vodafone","#E60000","","V"],
+["godaddy","#1BDBDB","#111111","GD"],
+["cloudflare","#F38020","","CF"],
+["dell","#007DB8","","D"],
+["hp|hewlett","#0096D6","","hp"],
+["cisco","#049FD9","","C"],
+["it support|support hub|helpdesk|help desk|service desk|ticket","#2563EB","","g:Help"],
+["telephone|phone|mobile|voip|sim|3cx|landline","#0891B2","","g:Phone"],
+["alarm|cctv|camera|nvr|dvr|security system","#DC2626","","g:Shield"],
+["landlord|letting|tenancy|tenant|housing","#7A4DD8","","g:Home"],
+["credit","#16A06A","","g:Bank"],
+["portal","#475569","","g:Open"],
+["bank|banking","#1F3A68","","g:Bank"]];
+const CATS = ["Email","Work","Banking & finance","Social media","Shopping","WiFi & network","Devices","Personal","Other"];
+const CATCOL = {"Email":"#2F6BFF","Work":"#7A4DD8","Banking & finance":"#16A06A","Social media":"#D9468F","Shopping":"#E59A0B","WiFi & network":"#0EA5B7","Devices":"#64748B","Personal":"#E0473A"};
+const CATICON = {"Email":"Mail","Work":"Work","Banking & finance":"Bank","Social media":"People","Shopping":"Shop","WiFi & network":"Wifi","Devices":"Devices","Personal":"Person"};
+const AVATAR = ["#2F6BFF","#7A4DD8","#16A06A","#D9468F","#E59A0B","#0EA5B7","#E0473A","#475569"];
+const ITER = 600000, STORE = "pv.vault", PREF = "pv.prefs";
+const S = { file:null, enc:null, mac:null, salt:null, iter:ITER, entries:[], filter:"all", q:"", dirty:false, lastActive:Date.now(), hiddenAt:0 };
+let prefs = { lockMin:3, dirty:false, clipSec:30, bioAsked:false };
+try { Object.assign(prefs, JSON.parse(localStorage.getItem(PREF) || "{}")); } catch (e) {}
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const te = new TextEncoder(), td = new TextDecoder();
+const b64 = u => { let s = ""; const a = new Uint8Array(u); for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+const savePrefs = () => localStorage.setItem(PREF, JSON.stringify(prefs));
+
+/* ---------------- icons ---------------- */
+const P = {
+  Wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/>',
+  Print:'<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/>',
+  Home:'<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>',
+  Mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  Help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
+  Phone:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+  Shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  Bank:'<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/>',
+  Open:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  Work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  People:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+  Shop:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
+  Devices:'<rect x="3" y="4" width="14" height="10" rx="1.5"/><path d="M7 18h6M10 14v4"/><rect x="17" y="9" width="5" height="11" rx="1"/>',
+  Person:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  Key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/>',
+  Copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+  Eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  EyeOff:'<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  List:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  Plus:'<path d="M12 5v14M5 12h14"/>',
+  Gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15.1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4.6V4.5a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  Lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  Star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',
+  Finger:'<path d="M6.2 6.1A8 8 0 0 1 20 11.5M4.3 9.5A8 8 0 0 0 4 12v1M17.9 15a20 20 0 0 1-.9 4.6M8 11.6a4 4 0 0 1 8 0c0 2.6-.3 5.2-1 7.7M12 11.6c0 3-.5 6-1.6 8.8M8.2 15.5a14 14 0 0 1-1.4 3.8"/>'
+};
+const icon = (n, extra) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ' + (extra || "") + '>' + (P[n] || P.Key) + '</svg>';
+
+/* ---------------- logos (same rules as the Windows program) ---------------- */
+const RX = BRANDS.map(b => ({ rx: new RegExp("\\b(?:" + b[0] + ")\\b"), bg: b[1], fg: b[2], mark: b[3] }));
+/* Logos of well-known sites, drawn here (nothing is loaded from the internet).
+   [name words, background, drawing (or short text), text colour] - checked before the simple badges below. */
+const W = 'fill="#fff"';
+const GLYPHS = [
+  ["messenger", "linear-gradient(45deg,#0099FF,#A033FF 60%,#FF5280)", '<path ' + W + ' d="M12 3C7 3 3 6.7 3 11.4c0 2.6 1.3 4.9 3.3 6.5V21l3-1.7c.9.2 1.8.3 2.7.3 5 0 9-3.7 9-8.2S17 3 12 3z"/><path fill="#7B3FF2" d="M6.8 13.8l3.3-3.6 2.3 1.9 3.8-1.9-3.3 3.6-2.3-1.9z"/>'],
+  ["facebook|fb\\.com", "#1877F2", '<path ' + W + ' d="M13.4 21v-7.1h2.4l.4-2.8h-2.8V9.3c0-.8.3-1.4 1.4-1.4h1.5V5.4c-.3 0-1.1-.1-2.1-.1-2.2 0-3.6 1.3-3.6 3.7v2.1H8.2v2.8h2.4V21z"/>'],
+  ["instagram", "linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF 75%,#515BD4)", '<rect x="4" y="4" width="16" height="16" rx="4.6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.7" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16.6" cy="7.4" r="1.1" ' + W + '/>'],
+  ["whatsapp", "#25D366", '<path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path ' + W + ' d="M9 7.7c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.5.9 1.2 1.6 2.1 2.1.3.2.4.1.6 0l.7-.8c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.1 1.1-.6 1.6-.5.4-1.3.8-2.2.6-1.8-.4-3.9-1.9-5-3.6-.8-1.2-1.1-2.3-.9-3.1.1-.5.3-.9.4-1.2z"/>'],
+  ["tiktok", "#000", '<g transform="translate(-.7 -.6)"><path fill="#25F4EE" d="M14 3h3c.2 2.2 1.8 3.8 4 4v3a7.4 7.4 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3.1A2.9 2.9 0 1 0 14 15z"/></g><g transform="translate(.7 .6)"><path fill="#FE2C55" d="M14 3h3c.2 2.2 1.8 3.8 4 4v3a7.4 7.4 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3.1A2.9 2.9 0 1 0 14 15z"/></g><path ' + W + ' d="M14 3h3c.2 2.2 1.8 3.8 4 4v3a7.4 7.4 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3.1A2.9 2.9 0 1 0 14 15z"/>'],
+  ["youtube", "#FF0000", '<path ' + W + ' d="M9.5 7.3v9.4l7.6-4.7z"/>'],
+  ["gmail|mail\\.google", "#fff", '<path fill="#4285F4" d="M3 8.2V18a1 1 0 0 0 1 1h3.2v-8.4z"/><path fill="#34A853" d="M21 8.2V18a1 1 0 0 1-1 1h-3.2v-8.4z"/><path fill="#EA4335" d="M3 8.2l9 6.7 9-6.7V7c0-1.5-1.7-2.3-2.9-1.4L12 10.2 5.9 5.6C4.7 4.7 3 5.5 3 7z"/><path fill="#FBBC04" d="M16.8 7.5L21 4.4V8.2l-4.2 3.1z" opacity="0"/>'],
+  ["google", "#fff", '<g fill="none" stroke-width="3.4"><path stroke="#EA4335" d="M17.3 7.4A7 7 0 0 0 5.6 9.1"/><path stroke="#FBBC04" d="M5.6 9.1a7 7 0 0 0 0 5.8"/><path stroke="#34A853" d="M5.6 14.9a7 7 0 0 0 11.7 1.7"/><path stroke="#4285F4" d="M17.3 16.6A7 7 0 0 0 19 12h-7"/></g>'],
+  ["linkedin", "#0A66C2", '<rect x="4.6" y="9.4" width="3.1" height="10" ' + W + '/><circle cx="6.15" cy="5.9" r="1.85" ' + W + '/><path ' + W + ' d="M10.3 9.4h3v1.4c.5-.9 1.6-1.7 3.3-1.7 3.1 0 3.6 2 3.6 4.6v5.7h-3.1v-5c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6v5.1h-3.2z"/>'],
+  ["twitter|x\\.com", "#000", '<path ' + W + ' d="M17.6 3.5h2.9l-6.4 7.3 7.5 9.7h-5.9l-4.6-6-5.3 6H2.9l6.8-7.8L2.5 3.5h6l4.2 5.5zm-1 15.3h1.6L7.7 5.1H6z"/>'],
+  ["telegram", "#29A9EB", '<path ' + W + ' d="M4.4 11.6l14-5.4c.7-.2 1.3.2 1 1.2l-2.4 11.2c-.2.8-.7 1-1.4.6l-3.7-2.7-1.8 1.7c-.2.2-.4.4-.8.4l.3-3.8 6.8-6.1c.3-.3-.1-.4-.4-.2l-8.4 5.3-3.6-1.1c-.8-.3-.8-.8.4-1.1z"/>'],
+  ["snapchat", "#FFFC00", '<path fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round" d="M12 3.6c2.9 0 4.9 2.2 4.9 5v2.2c.6.1 1.2-.4 1.6-.2.6.3.3 1-.3 1.3-.6.3-1.4.4-1.4 1 0 1 1.6 2.9 3.3 3.3.4.1.3.6 0 .8-.5.3-1.4.4-1.8.6-.3.2-.2 1-.6 1.1-.5.2-1.3-.2-2.3 0-1.1.2-1.8 1.6-3.4 1.6s-2.3-1.4-3.4-1.6c-1-.2-1.8.2-2.3 0-.4-.1-.3-.9-.6-1.1-.4-.2-1.3-.3-1.8-.6-.3-.2-.4-.7 0-.8 1.7-.4 3.3-2.3 3.3-3.3 0-.6-.8-.7-1.4-1-.6-.3-.9-1-.3-1.3.4-.2 1 .3 1.6.2V8.6c0-2.8 2-5 4.9-5z"/>'],
+  ["netflix", "#000", '<path fill="#B1060F" d="M7.5 3h3v18l-3-.4z"/><path fill="#B1060F" d="M13.5 3h3v17.6l-3 .4z"/><path fill="#E50914" d="M7.5 3h3l6 17.6-3 .4z"/>'],
+  ["spotify", "#1DB954", '<g fill="none" stroke="#111" stroke-linecap="round"><path stroke-width="2.1" d="M5.8 9.3c4-1.2 8.7-.9 12.3 1.1"/><path stroke-width="1.8" d="M6.6 12.7c3.3-.9 7-.6 9.8 1"/><path stroke-width="1.5" d="M7.3 15.9c2.6-.7 5.3-.4 7.4.8"/></g>'],
+  ["apple|icloud|itunes", "#000", '<path ' + W + ' d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7 0 0-2.5-1-2.9-4zM14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/>'],
+  ["amazon|aws", "#232F3E", '<text x="12" y="14.2" text-anchor="middle" font-size="14" font-weight="700" font-family="Arial,sans-serif" ' + W + '>a</text><path d="M5.5 16.4c4 2.3 8.6 2.3 12.6 0" stroke="#FF9900" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M16.2 15.4l2.1.9-.7 2.1" stroke="#FF9900" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
+  ["zoom", "#2D8CFF", '<rect x="3" y="7.5" width="12" height="9" rx="2.2" ' + W + '/><path ' + W + ' d="M16 11l5-3.2v8.4L16 13z"/>'],
+  ["dropbox", "#0061FF", '<path ' + W + ' d="M7 3.8l5 3.2-5 3.2-5-3.2zM17 3.8l5 3.2-5 3.2-5-3.2zM2 13.4l5-3.2 5 3.2-5 3.2zM12 13.4l5-3.2 5 3.2-5 3.2zM7 17.6l5-3.2 5 3.2-5 3.2z"/>'],
+  ["discord", "#5865F2", '<path ' + W + ' d="M18.6 6.3A16 16 0 0 0 14.6 5l-.5 1a15 15 0 0 0-4.2 0L9.4 5a16 16 0 0 0-4 1.3C2.9 10 2.2 13.7 2.6 17.3A16 16 0 0 0 7.5 19.8l1-1.6a10 10 0 0 1-1.6-.8l.4-.3a11.5 11.5 0 0 0 9.4 0l.4.3a10 10 0 0 1-1.6.8l1 1.6a16 16 0 0 0 4.9-2.5c.5-4.2-.7-7.9-2.8-11z"/><circle cx="9" cy="13" r="1.7" fill="#5865F2"/><circle cx="15" cy="13" r="1.7" fill="#5865F2"/>'],
+  ["paypal", "#003087", '<path fill="#fff" d="M8.3 20.5H5.6L8.2 3.8h6c3.2 0 4.8 1.7 4.3 4.4-.5 3.2-2.9 4.8-6 4.8h-2.4z"/><path fill="#009CDE" d="M10.1 13h2.4c3.1 0 5.5-1.6 6-4.8l.1-.5c1.2.8 1.6 2.2 1.3 3.8-.5 2.8-2.6 4.3-5.4 4.3h-1.4l-.8 4.7h-2.6z"/>'],
+  ["reddit", "#FF4500", "r"], ["pinterest", "#E60023", "P"], ["yahoo", "#6001D2", "Y!"], ["skype", "#00AFF0", "S"], ["threads", "#000", "@"],
+  ["signal", "#3A76F0", "S"], ["viber", "#7360F2", "V"], ["imo", "#0B7CFF", "imo"], ["jazzcash|jazz cash", "#E31E25", "JC"], ["easypaisa|easy paisa", "#3BB54A", "ep"],
+  ["daraz", "#F85606", "D"], ["foodpanda|food panda", "#D70F64", "fp"], ["careem", "#4CB848", "C"], ["uber", "#000", "Uber"], ["indrive|indriver", "#C1F11D", "iD", "#111"],
+  ["binance", "#F0B90B", "B", "#111"], ["chatgpt|openai", "#10A37F", "AI"], ["claude|anthropic", "#D97757", "C"], ["shopify", "#95BF47", "S"], ["fiverr", "#1DBF73", "fi"],
+  ["upwork", "#14A800", "Up"], ["meezan", "#6E2C6B", "M"], ["habib bank|hbl", "#00836C", "HBL"], ["ubl|united bank", "#0055A5", "UBL"], ["allied bank|abl", "#0A4DA2", "ABL"]
+].map(g => ({ rx: new RegExp("\\b(?:" + g[0] + ")\\b"), bg: g[1], art: g[2], fg: g[3] || "#fff" }));
+function glyphOf(e) { const hay = ((e.Title || "") + " " + (e.Url || "")).toLowerCase(); for (const g of GLYPHS) if (g.rx.test(hay)) return g; return null; }
+function brandOf(e) { const hay = ((e.Title || "") + " " + (e.Url || "")).toLowerCase(); for (const b of RX) if (b.rx.test(hay)) return b; return null; }
+function hashCol(s) { let n = 0; for (const c of String(s)) n += c.charCodeAt(0); return AVATAR[n % AVATAR.length]; }
+function logoHtml(e, big) {
+  const cls = "logo" + (big ? " big" : "");
+  if (e.Logo) return '<div class="' + cls + '" style="background:#fff;border:1px solid var(--line)"><img alt="" src="data:image/png;base64,' + esc(e.Logo) + '"></div>';
+  const g = glyphOf(e);
+  if (g) {
+    const border = g.bg === "#fff" ? ";border:1px solid var(--line)" : "";
+    if (g.art.charAt(0) === "<") return '<div class="' + cls + '" style="background:' + g.bg + border + '"><svg class="gl" viewBox="0 0 24 24">' + g.art + '</svg></div>';
+    const fs = g.art.length >= 3 ? (big ? 18 : 12) : (big ? 24 : 17);
+    return '<div class="' + cls + '" style="background:' + g.bg + ';color:' + g.fg + ';font-size:' + fs + 'px">' + esc(g.art) + '</div>';
+  }
+  const b = brandOf(e);
+  if (b) {
+    if (b.bg === "ms") return '<div class="' + cls + ' ms"><i><b style="background:#F25022"></b><b style="background:#7FBA00"></b><b style="background:#00A4EF"></b><b style="background:#FFB900"></b></i></div>';
+    const fg = b.fg || "#fff";
+    if (b.mark.indexOf("g:") === 0) return '<div class="' + cls + '" style="background:' + b.bg + ';color:' + fg + '">' + icon(b.mark.slice(2)) + '</div>';
+    const fs = b.mark.length >= 3 ? (big ? 18 : 12) : (big ? 24 : 17);
+    return '<div class="' + cls + '" style="background:' + b.bg + ';color:' + fg + ';font-size:' + fs + 'px">' + esc(b.mark) + '</div>';
+  }
+  if (CATICON[e.Category]) return '<div class="' + cls + '" style="background:' + CATCOL[e.Category] + '">' + icon(CATICON[e.Category]) + '</div>';
+  const l = (e.Title || "?").trim().charAt(0).toUpperCase() || "?";
+  return '<div class="' + cls + '" style="background:' + hashCol(e.Title) + '">' + esc(l) + '</div>';
+}
+
+/* ---------------- crypto: same file format as the Windows program ---------------- */
+async function deriveKeys(pw, salt, iter) {
+  const base = await crypto.subtle.importKey("raw", te.encode(pw), "PBKDF2", false, ["deriveBits"]);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: iter }, base, 512));
+  const enc = await crypto.subtle.importKey("raw", bits.slice(0, 32), "AES-CBC", false, ["encrypt", "decrypt"]);
+  const mac = await crypto.subtle.importKey("raw", bits.slice(32), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+  bits.fill(0);
+  return { enc, mac };
+}
+function macData(iter, salt, iv, ct) {
+  const out = new Uint8Array(4 + salt.length + iv.length + ct.length);
+  new DataView(out.buffer).setInt32(0, iter, true);
+  out.set(salt, 4); out.set(iv, 4 + salt.length); out.set(ct, 4 + salt.length + iv.length);
+  return out;
+}
+async function openVault(text, pw) {
+  let o; try { o = JSON.parse(text); } catch (e) { throw new Error("This is not a Password Vault file."); }
+  if (!o || o.app !== "password-vault-win") throw new Error("This is not a Password Vault file.");
+  const salt = unb64(o.salt), iv = unb64(o.iv), ct = unb64(o.ct), mac = unb64(o.mac), iter = o.iter | 0;
+  const k = await deriveKeys(pw, salt, iter);
+  const ok = await crypto.subtle.verify("HMAC", k.mac, mac, macData(iter, salt, iv, ct));
+  if (!ok) throw new Error("Wrong master password.");
+  const plain = await crypto.subtle.decrypt({ name: "AES-CBC", iv }, k.enc, ct);
+  let list = JSON.parse(td.decode(plain));
+  if (!Array.isArray(list)) list = list ? [list] : [];
+  return { keys: k, salt, iter, entries: list.filter(e => e && typeof e === "object" && "Title" in e).map(normalize) };
+}
+async function sealVault() {
+  const iv = rnd(16);
+  const json = JSON.stringify(S.entries.map(clean));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-CBC", iv }, S.enc, te.encode(json)));
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", S.mac, macData(S.iter, S.salt, iv, ct)));
+  return JSON.stringify({ app: "password-vault-win", v: 1, kdf: "PBKDF2-SHA256", iter: S.iter, salt: b64(S.salt), iv: b64(iv), ct: b64(ct), mac: b64(mac) }, null, 2);
+}
+function normalize(e) {
+  const r = { Title: str(e.Title), User: str(e.User), Pass: str(e.Pass), Url: str(e.Url), Notes: str(e.Notes), Category: str(e.Category), Fav: !!e.Fav, Logo: str(e.Logo), Totp: str(e.Totp), Remind: parseInt(e.Remind, 10) || 0, Updated: str(e.Updated) };
+  r.Modified = str(e.Modified) || r.Updated; r.Created = str(e.Created) || r.Updated;
+  r.History = (Array.isArray(e.History) ? e.History : e.History ? [e.History] : []).filter(h => h && "Pass" in h).slice(0, 10).map(h => ({ Pass: str(h.Pass), Changed: str(h.Changed) }));
+  return r;
+}
+function clean(e) { return { Title: e.Title, User: e.User, Pass: e.Pass, Url: e.Url, Notes: e.Notes, Category: e.Category, Fav: e.Fav, Logo: e.Logo, Totp: e.Totp, Remind: e.Remind, Updated: e.Updated, Modified: e.Modified, Created: e.Created, History: e.History }; }
+function str(v) { return v == null ? "" : String(v); }
+async function persist(markDirty) {
+  const text = await sealVault();
+  localStorage.setItem(STORE, text);
+  if (markDirty !== false) { prefs.dirty = true; savePrefs(); }
+}
+
+/* ---------------- 2FA (RFC 6238) ---------------- */
+function base32(s) {
+  s = String(s).replace(/[\s=-]/g, "").toUpperCase();
+  if (!s || !/^[A-Z2-7]+$/.test(s)) return null;
+  const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"; const out = []; let buf = 0, bits = 0;
+  for (const ch of s) { buf = ((buf << 5) | A.indexOf(ch)) & 0xFFFF; bits += 5; if (bits >= 8) { bits -= 8; out.push((buf >> bits) & 0xFF); } }
+  return new Uint8Array(out);
+}
+function totpSecret(t) { const m = /secret=([A-Za-z2-7=]+)/.exec(t || ""); return m ? m[1] : t; }
+const totpKeys = new Map();
+async function totp(secret, now) {
+  const key = base32(totpSecret(secret)); if (!key || key.length < 5) return null;
+  const id = b64(key); let k = totpKeys.get(id);
+  if (!k) { k = await crypto.subtle.importKey("raw", key, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]); totpKeys.set(id, k); }
+  const ctr = Math.floor((now || Date.now()) / 1000 / 30); const msg = new Uint8Array(8); const dv = new DataView(msg.buffer);
+  dv.setUint32(0, Math.floor(ctr / 4294967296)); dv.setUint32(4, ctr >>> 0);
+  const h = new Uint8Array(await crypto.subtle.sign("HMAC", k, msg)); const o = h[19] & 15;
+  const bin = ((h[o] & 0x7f) << 24) | (h[o + 1] << 16) | (h[o + 2] << 8) | h[o + 3];
+  return String(bin % 1000000).padStart(6, "0");
+}
+
+/* ---------------- helpers ---------------- */
+function strength(p) {
+  if (!p) return 0; let c = 0;
+  if (/[a-z]/.test(p)) c++; if (/[A-Z]/.test(p)) c++; if (/\d/.test(p)) c++; if (/[^a-zA-Z0-9]/.test(p)) c++;
+  const common = ["password","password1","123456","12345678","123456789","qwerty","abc123","111111","letmein","welcome","admin","iloveyou","pakistan","office123"];
+  if (common.includes(p.toLowerCase()) || p.length < 8 || c <= 1) return 0;
+  if ((p.length >= 14 && c >= 3) || (p.length >= 12 && c === 4)) return 2;
+  return 1;
+}
+const SNAME = ["Weak", "Fair", "Strong"];
+function now() { const d = new Date(), z = n => String(n).padStart(2, "0"); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + " " + z(d.getHours()) + ":" + z(d.getMinutes()); }
+function parseD(s) { const m = /^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)$/.exec(s || ""); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]) : null; }
+function fmtD(s) { const d = parseD(s); return d ? d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "-"; }
+function age(s) { const d = parseD(s); if (!d) return ""; const n = Math.floor((Date.now() - d) / 864e5); return n <= 0 ? "today" : n === 1 ? "1 day ago" : n < 60 ? n + " days ago" : Math.floor(n / 30) + " months ago"; }
+function due(e) { if (!e.Remind) return null; const d = parseD(e.Updated) || parseD(e.Created); if (!d) return null; return Math.ceil((d.getTime() + e.Remind * 864e5 - Date.now()) / 864e5); }
+function newPassword(len, sym) {
+  const L = "abcdefghijkmnopqrstuvwxyz", U = "ABCDEFGHJKLMNPQRSTUVWXYZ", D = "23456789", Y = "!@#$%^&*-_=+?";
+  const all = L + U + D + (sym ? Y : ""); const need = [L, U, D].concat(sym ? [Y] : []);
+  for (;;) {
+    const r = new Uint32Array(len); crypto.getRandomValues(r);
+    const p = Array.from(r, x => all[x % all.length]).join("");
+    if (need.every(set => [...p].some(c => set.includes(c)))) return p;
+  }
+}
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200); }
+async function copy(text, what) {
+  // Passwords and 2FA codes are removed from the clipboard again after the time set in Tools.
+  const secs = what === "Username" ? 0 : (prefs.clipSec | 0);
+  const note = secs ? " (cleared in " + (secs < 60 ? secs + " sec" : secs / 60 + " min") + ")" : "";
+  try {
+    if (window.PVAndroid && PVAndroid.copyFor) PVAndroid.copyFor(text, secs);
+    else if (window.PVAndroid) PVAndroid.copy(text);
+    else { await navigator.clipboard.writeText(text); if (secs) setTimeout(() => { if (navigator.clipboard) navigator.clipboard.writeText("").catch(() => {}); }, secs * 1000); }
+    toast(what + " copied" + note);
+  }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, 99999); try { document.execCommand("copy"); toast(what + " copied"); } catch (x) { toast("Could not copy"); } ta.remove(); }
+}
+function busy(on, msg) {
+  let b = $("#busy");
+  if (on) { if (!b) { b = document.createElement("div"); b.id = "busy"; b.className = "busy"; document.body.appendChild(b); } b.innerHTML = '<div><div class="spin"></div>' + esc(msg || "Please wait...") + '</div>'; }
+  else if (b) b.remove();
+}
+const tick = () => new Promise(r => setTimeout(r, 30));
+
+/* ---------------- fingerprint / Face ID unlock ----------------
+   Android app: the phone's fingerprint / face sensor guards a key in the Android Keystore that encrypts the master password.
+   iPhone (and other browsers): a passkey on this phone (Face ID / Touch ID) gives a secret (WebAuthn "prf") that encrypts it.
+   The master password always keeps working. Nothing is sent to the internet. */
+const BIO = "pv.bio", PRF_SALT = te.encode("password-vault/bio-unlock/v1");
+const bio = { web: false, busy: false, wait: null, lastEnd: 0 };
+window.PVBio = (kind, ok, data) => { const w = bio.wait; bio.wait = null; if (w) w({ ok: !!ok, data: data || "" }); };
+const bioAndroid = () => !!(window.PVAndroid && PVAndroid.bioStatus);
+function bioStatus() {   // "ready", "noenroll" (sensor but nothing set up) or "none"
+  try { if (bioAndroid()) return PVAndroid.bioStatus(); } catch (e) { return "none"; }
+  return bio.web ? "ready" : "none";
+}
+function bioOn() {
+  try { if (bioAndroid()) return !!PVAndroid.bioOn(); } catch (e) { return false; }
+  return bio.web && !!localStorage.getItem(BIO);
+}
+function bioOff() { try { if (bioAndroid()) PVAndroid.bioDisable(); } catch (e) {} localStorage.removeItem(BIO); }
+function bioName() { return !bioAndroid() && isIOS() ? "Face ID / Touch ID" : "fingerprint / face"; }
+function bioNameCap() { const n = bioName(); return n.charAt(0).toUpperCase() + n.slice(1); }
+async function bioInitWeb() {
+  if (window.PVAndroid || !window.PublicKeyCredential || !window.isSecureContext || location.protocol !== "https:") return;
+  try {
+    if (PublicKeyCredential.getClientCapabilities) { const c = await PublicKeyCredential.getClientCapabilities(); if (c && c["extension:prf"] === false) return; }
+    bio.web = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+  } catch (e) { bio.web = false; }
+}
+async function prfKey(out) { return crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", out), "AES-GCM", false, ["encrypt", "decrypt"]); }
+async function webBioGet(id) {
+  const r = await navigator.credentials.get({ publicKey: { challenge: rnd(32), rpId: location.hostname, allowCredentials: [{ type: "public-key", id: unb64(id) }], userVerification: "required", timeout: 60000, extensions: { prf: { eval: { first: PRF_SALT } } } } });
+  const x = r.getClientExtensionResults(), out = x && x.prf && x.prf.results && x.prf.results.first;
+  if (!out) throw new Error("noprf");
+  return prfKey(out);
+}
+function bioReason(e) {
+  if (e && (e.name === "NotAllowedError" || e.name === "AbortError")) return "cancel";
+  if (e && e.message === "noprf") return "This phone cannot use " + bioName() + " for this app (iPhone needs iOS 18 or newer).";
+  return "Could not use " + bioName() + ". Type your master password.";
+}
+async function bioEnable(pw) {
+  if (bio.busy) return { ok: false, data: "cancel" };
+  bio.busy = true;
+  try {
+    if (bioAndroid()) return await new Promise(res => { bio.wait = res; PVAndroid.bioEnable(pw); });
+    const c = await navigator.credentials.create({ publicKey: {
+      rp: { name: "Password Vault", id: location.hostname }, user: { id: rnd(16), name: "Password Vault", displayName: "Password Vault unlock (this phone)" },
+      challenge: rnd(32), pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }], timeout: 60000,
+      authenticatorSelection: { authenticatorAttachment: "platform", residentKey: "preferred", userVerification: "required" },
+      extensions: { prf: { eval: { first: PRF_SALT } } } } });
+    const x = c.getClientExtensionResults(), id = b64(c.rawId);
+    if (!x || !x.prf || x.prf.enabled === false) throw new Error("noprf");
+    const key = x.prf.results && x.prf.results.first ? await prfKey(x.prf.results.first) : await webBioGet(id);
+    const iv = rnd(12), ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, te.encode(pw)));
+    localStorage.setItem(BIO, JSON.stringify({ id, iv: b64(iv), ct: b64(ct) }));
+    return { ok: true, data: "" };
+  } catch (e) { localStorage.removeItem(BIO); return { ok: false, data: bioReason(e) }; }
+  finally { bio.busy = false; bio.lastEnd = Date.now(); }
+}
+async function bioGetPassword() {
+  if (bio.busy) return { ok: false, data: "cancel" };
+  bio.busy = true;
+  try {
+    if (bioAndroid()) return await new Promise(res => { bio.wait = res; PVAndroid.bioUnlock(); });
+    const r = JSON.parse(localStorage.getItem(BIO) || "null"); if (!r) return { ok: false, data: "off" };
+    const key = await webBioGet(r.id);
+    let pt; try { pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(r.iv) }, key, unb64(r.ct)); } catch (e) { return { ok: false, data: "changed" }; }
+    return { ok: true, data: td.decode(pt) };
+  } catch (e) { return { ok: false, data: bioReason(e) }; }
+  finally { bio.busy = false; bio.lastEnd = Date.now(); }
+}
+async function bioUnlock(auto) {
+  if (bio.busy || !bioOn() || bioStatus() !== "ready" || !S.locked) return;
+  if (auto && (document.hidden || Date.now() - bio.lastEnd < 1500)) return;
+  const r = await bioGetPassword();
+  if (!S.locked) return;
+  if (r.ok) return unlock(r.data, true);
+  if (r.data === "changed") { bioOff(); return showLock("unlock", "A fingerprint or face was added or removed on this phone, so " + bioName() + " unlock was turned off for safety. Type your master password, then turn it on again in Tools."); }
+  if (r.data !== "cancel" && r.data !== "off") { const el = $("#err"); if (el) el.textContent = r.data; }
+}
+function offerBio(pw) {
+  if (bioOn() || bioStatus() !== "ready" || prefs.bioAsked) return;
+  prefs.bioAsked = true; savePrefs();
+  const s = sheet('<div class="phead"><span class="ib" style="background:#e8efff;color:#2f6bff;width:52px;height:52px;border-radius:14px">' + icon("Finger", 'width="30" height="30"') + '</span><div><h2>Unlock with ' + bioName() + '?</h2></div></div>' +
+    '<p>Next time, open the vault with your ' + bioName() + ' instead of typing the master password. The master password still works, and you can turn this off in Tools.</p>' +
+    '<button class="btn" id="bOn">' + icon("Finger", 'class="bi"') + 'Turn on</button><button class="btn ghost" id="bNo" style="margin-top:10px">Not now</button>');
+  $("#bNo", s).onclick = closeSheets;
+  $("#bOn", s).onclick = async () => { closeSheets(); await bioTurnOn(pw); };
+}
+async function bioTurnOn(pw) {
+  const r = await bioEnable(pw);
+  if (r.ok) toast(bioNameCap() + " unlock is on");
+  else if (r.data !== "cancel") alert("Could not turn on " + bioName() + " unlock.\n\n" + r.data);
+  if (document.querySelector("#tBio")) showTools();
+}
+function bioSettings() {
+  if (bioOn()) {
+    if (!confirm("Turn off " + bioName() + " unlock?\n\nYou will type the master password to unlock.")) return;
+    bioOff(); toast(bioNameCap() + " unlock is off"); return showTools();
+  }
+  if (bioStatus() === "noenroll") return alert("First add a fingerprint or face in the phone's Settings (Security / Biometrics), then come back here.");
+  const s = sheet('<div class="phead"><h2>Turn on ' + bioName() + ' unlock</h2></div><p>Type your master password once to confirm.</p>' +
+    '<input class="in" id="bp" type="password" autocomplete="current-password" placeholder="Master password"><div class="err" id="berr" style="color:var(--red);min-height:20px"></div>' +
+    '<div class="btnrow" style="margin-top:12px"><button class="btn ghost" id="bc">Cancel</button><button class="btn" id="bk">Turn on</button></div>');
+  $("#bc", s).onclick = closeSheets;
+  $("#bk", s).onclick = async () => {
+    const pw = $("#bp", s).value; if (!pw) return;
+    busy(true, "Checking..."); await tick();
+    try { await openVault(localStorage.getItem(STORE), pw); } catch (e) { busy(false); $("#berr", s).textContent = "That master password is wrong."; return; }
+    busy(false); closeSheets(); await bioTurnOn(pw);
+  };
+}
+
+/* ---------------- lock, create, open ---------------- */
+function showLock(mode, err) {
+  S.enc = S.mac = null; S.entries = []; totpKeys.clear(); closeSheets(); S.locked = true;
+  $("#main").classList.add("hidden"); $("#main").innerHTML = "";
+  const L = $("#lock"); L.classList.remove("hidden");
+  const has = !!localStorage.getItem(STORE);
+  if (!mode) mode = has ? "unlock" : "start";
+  let card = "";
+  if (mode === "unlock") card =
+    '<div class="lockcard"><h2>Unlock</h2><p>Enter your master password.</p>' +
+    '<input class="field" id="pw" type="password" autocomplete="current-password" placeholder="Master password">' +
+    '<div class="err" id="err">' + esc(err || "") + '</div><button class="btn" id="go">Unlock</button>' +
+    (bioOn() && bioStatus() === "ready" ? '<button class="btn light" id="bio" style="margin-top:10px">' + icon("Finger", 'class="bi"') + 'Unlock with ' + esc(bioName()) + '</button>' : '') +
+    '<div class="links"><button id="openf">Open a different vault file</button><button id="forget">Remove the vault from this phone</button></div></div>';
+  else if (mode === "create") card =
+    '<div class="lockcard"><h2>Create your vault</h2><p>Choose your OWN master password (10+ characters). Write it down: if you forget it, the vault cannot be opened.</p>' +
+    '<input class="field" id="pw" type="password" autocomplete="new-password" placeholder="New master password">' +
+    '<input class="field" id="pw2" type="password" autocomplete="new-password" placeholder="Type it again">' +
+    '<div class="err" id="err">' + esc(err || "") + '</div><button class="btn" id="go">Create vault</button>' +
+    '<div class="links"><button id="back">Back</button></div></div>';
+  else card =
+    '<div class="lockcard"><h2>Get started</h2><p>New user: create your own vault with your own master password. Or open the vault file you use on your computer.</p>' +
+    '<button class="btn" id="create">Create a new vault</button><button class="btn light" id="openf">Open my vault file (passwords.vault)</button>' +
+    '<div class="err" id="err">' + esc(err || "") + '</div></div>';
+  if (!isInstalled()) card = '<button class="btn" id="inst" style="max-width:420px;margin-bottom:14px;background:#16a06a">⬇  Install on this phone</button>' + card;
+  L.innerHTML = '<div class="appicon">' + icon("Lock", 'width="44" height="44" stroke="#fff" stroke-width="2"') + '</div><h1>Password Vault</h1><p class="tag">All your logins in one safe place. Offline.</p>' + card +
+    '<ul class="feat"><li>Works offline - nothing is sent to the internet</li><li>AES-256 encryption, same file as the Windows program</li><li>2FA codes, logos, favourites</li><li>Fingerprint / Face ID unlock</li><li>Locks itself when you leave the app</li></ul>';
+  const pw = $("#pw"); if (pw) setTimeout(() => pw.focus(), 50);
+  const on = (id, f) => { const el = $("#" + id); if (el) el.onclick = f; };
+  on("inst", showInstall);
+  on("bio", () => bioUnlock(false));
+  on("create", () => showLock("create"));
+  on("back", () => showLock());
+  on("openf", () => pickVaultFile());
+  on("forget", () => {
+    if (!confirm("Remove the vault from this phone?\n\nOnly the copy on this phone is removed. Your vault file on the computer / OneDrive is not touched." + (prefs.dirty ? "\n\nWARNING: changes made on this phone that were not saved to a file will be lost." : ""))) return;
+    localStorage.removeItem(STORE); bioOff(); prefs.dirty = false; prefs.bioAsked = false; savePrefs(); showLock("start");
+  });
+  if (mode === "unlock") { on("go", () => unlock(pw.value)); pw.onkeydown = e => { if (e.key === "Enter") unlock(pw.value); }; }
+  if (mode === "create") { on("go", () => createVault(pw.value, $("#pw2").value)); $("#pw2").onkeydown = e => { if (e.key === "Enter") createVault(pw.value, $("#pw2").value); }; }
+}
+async function unlock(pw, viaBio) {
+  if (!pw) return;
+  busy(true, "Unlocking..."); await tick();
+  try {
+    const r = await openVault(localStorage.getItem(STORE), pw);
+    S.enc = r.keys.enc; S.mac = r.keys.mac; S.salt = r.salt; S.iter = r.iter; S.entries = r.entries;
+    busy(false); showMain();
+    if (!viaBio) setTimeout(() => offerBio(pw), 400);
+  } catch (e) {
+    busy(false);
+    if (viaBio) { bioOff(); return showLock("unlock", bioNameCap() + " unlock no longer matches this vault and was turned off. Type your master password."); }
+    showLock("unlock", e.message || "Could not open.");
+  }
+}
+async function createVault(a, b) {
+  if (!a || a.length < 10) return showLock("create", "Use at least 10 characters.");
+  if (a !== b) return showLock("create", "The two passwords are not the same.");
+  if (localStorage.getItem(STORE) && !confirm("This phone already has a vault. Replace it with a new empty vault?")) return;
+  busy(true, "Creating your vault..."); await tick();
+  S.salt = rnd(16); S.iter = ITER; const k = await deriveKeys(a, S.salt, S.iter); S.enc = k.enc; S.mac = k.mac; S.entries = [];
+  await persist(false); bioOff(); prefs.dirty = false; prefs.bioAsked = false; savePrefs();
+  busy(false); showMain(); toast("Vault created"); setTimeout(() => offerBio(a), 900);
+}
+function pickVaultFile() {
+  const f = $("#filepick"); f.value = "";
+  f.onchange = async () => {
+    const file = f.files[0]; if (!file) return;
+    const text = await file.text();
+    let o = null; try { o = JSON.parse(text); } catch (e) {}
+    if (!o || o.app !== "password-vault-win") { toast("That is not a passwords.vault file"); return; }
+    if (localStorage.getItem(STORE) && prefs.dirty && !confirm("Changes made on this phone were not saved to a file yet. Replace them with this file?")) return;
+    // Keep the file only after the right master password opens it.
+    const pw = prompt("Master password for this vault file:");
+    if (pw == null) return;
+    busy(true, "Opening..."); await tick();
+    try {
+      const r = await openVault(text, pw);
+      // A different vault file may have a different master password: switch fingerprint / face unlock off.
+      if (bioOn()) bioOff();
+      localStorage.setItem(STORE, text); prefs.dirty = false; prefs.bioAsked = false; savePrefs();
+      S.enc = r.keys.enc; S.mac = r.keys.mac; S.salt = r.salt; S.iter = r.iter; S.entries = r.entries;
+      busy(false); showMain(); toast(S.entries.length + " logins loaded"); setTimeout(() => offerBio(pw), 900);
+    } catch (e) { busy(false); alert(e.message || "Could not open the file."); }
+  };
+  f.click();
+}
+function lockNow() { showLock("unlock"); }
+
+/* ---------------- main screen ---------------- */
+function reuseCount() { const m = new Map(); for (const e of S.entries) if (e.Pass) m.set(e.Pass, (m.get(e.Pass) || 0) + 1); return m; }
+function visible() {
+  const q = S.q.trim().toLowerCase();
+  let l = S.entries.map((e, i) => ({ e, i }));
+  if (S.filter === "fav") l = l.filter(x => x.e.Fav);
+  else if (S.filter === "weak") l = l.filter(x => strength(x.e.Pass) === 0);
+  else if (S.filter === "due") l = l.filter(x => { const d = due(x.e); return d !== null && d <= 14; });
+  else if (S.filter === "2fa") l = l.filter(x => x.e.Totp);
+  else if (S.filter === "reused") { const c = reuseCount(); l = l.filter(x => x.e.Pass && c.get(x.e.Pass) > 1); }
+  else if (S.filter.indexOf("cat:") === 0) l = l.filter(x => (x.e.Category || "Other") === S.filter.slice(4));
+  if (q) l = l.filter(x => [x.e.Title, x.e.User, x.e.Url, x.e.Notes, x.e.Category].join(" ").toLowerCase().includes(q));
+  return l.sort((a, b) => (b.e.Fav - a.e.Fav) || a.e.Title.localeCompare(b.e.Title, undefined, { sensitivity: "base" }));
+}
+function showMain() {
+  S.locked = false;
+  $("#lock").classList.add("hidden"); const M = $("#main"); M.classList.remove("hidden");
+  M.innerHTML =
+    '<header><div class="toprow"><div><h1>Logins</h1><div class="sub" id="sub"></div></div>' +
+    '<button class="ib" style="background:rgba(255,255,255,.12);color:#fff" id="lockbtn" aria-label="Lock">' + icon("Lock") + '</button></div>' +
+    '<input class="search" id="q" type="search" placeholder="Search name, email, website..." autocomplete="off" value="' + esc(S.q) + '"></header>' +
+    '<div id="bannerbox"></div><div class="stats" id="stats"></div><div class="chips" id="chips"></div><div class="list" id="list"></div>' +
+    '<nav><button class="on" id="nList">' + icon("List") + 'Logins</button><button class="add" id="nAdd" aria-label="New login">' + icon("Plus", 'stroke-width="2.4"') + '</button><button id="nTools">' + icon("Gear") + 'Tools</button></nav>';
+  $("#lockbtn").onclick = lockNow;
+  $("#q").oninput = e => { S.q = e.target.value; renderList(); };
+  $("#nAdd").onclick = () => editEntry(-1);
+  $("#nTools").onclick = showTools;
+  $("#nList").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  renderList();
+}
+function renderList() {
+  const all = S.entries;
+  $("#sub").textContent = all.length + (all.length === 1 ? " login" : " logins") + "  ·  encrypted";
+  $("#bannerbox").innerHTML = prefs.dirty ? '<div class="banner">Changes are only on this phone.<button id="savenow">Save vault file</button></div>' : "";
+  if (prefs.dirty) $("#savenow").onclick = saveFile;
+  const weak = all.filter(e => strength(e.Pass) === 0).length, dueN = all.filter(e => { const d = due(e); return d !== null && d <= 14; }).length;
+  $("#stats").innerHTML =
+    '<button class="stat" data-f="all"><b>' + all.length + '</b><span>Total</span></button>' +
+    '<button class="stat" data-f="weak"><b style="color:' + (weak ? "var(--red)" : "var(--green)") + '">' + weak + '</b><span>Weak</span></button>' +
+    '<button class="stat" data-f="due"><b style="color:' + (dueN ? "var(--amber)" : "var(--green)") + '">' + dueN + '</b><span>Due to change</span></button>';
+  const rc = reuseCount(), reused = all.filter(e => e.Pass && rc.get(e.Pass) > 1).length;
+  const cats = [...new Set(all.map(e => e.Category || "Other"))].sort();
+  const chips = [["all", "All"], ["fav", "★ Favourites"], ["2fa", "2FA"]].concat(reused ? [["reused", "Same password (" + reused + ")"]] : []).concat(cats.map(c => ["cat:" + c, c]));
+  if (S.filter === "weak") chips.splice(1, 0, ["weak", "Weak"]); if (S.filter === "due") chips.splice(1, 0, ["due", "Due"]);
+  $("#chips").innerHTML = chips.map(c => '<button class="chip' + (S.filter === c[0] ? " on" : "") + '" data-f="' + esc(c[0]) + '">' + esc(c[1]) + '</button>').join("");
+  document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { S.filter = b.dataset.f; renderList(); });
+  const l = visible();
+  $("#list").innerHTML = l.length ? l.map(x => {
+    const d = due(x.e); const sub = x.e.User || x.e.Url || "";
+    return '<button class="row" data-i="' + x.i + '">' + logoHtml(x.e) + '<div class="t"><b>' + esc(x.e.Title) + '</b><span>' + esc(sub) +
+      (d !== null && d < 0 ? ' · <em style="color:var(--red);font-style:normal">change overdue</em>' : '') + '</span></div>' + (x.e.Fav ? '<span class="star">★</span>' : '') + '</button>';
+  }).join("") : '<div class="empty">' + (all.length ? "No logins match." : "No logins yet.<br>Tap <b>+</b> to add your first login.") + '</div>';
+  document.querySelectorAll(".row").forEach(r => r.onclick = () => showEntry(+r.dataset.i));
+}
+
+/* ---------------- sheets ---------------- */
+function sheet(html) {
+  closeSheets();
+  const s = document.createElement("div"); s.className = "sheet"; s.innerHTML = '<div class="panel"><div class="grab"></div>' + html + '</div>';
+  s.onclick = e => { if (e.target === s) closeSheets(); };
+  document.body.appendChild(s); return s;
+}
+function closeSheets() { document.querySelectorAll(".sheet").forEach(s => s.remove()); clearInterval(S.codeTimer); }
+function showEntry(i) {
+  const e = S.entries[i]; if (!e) return;
+  const st = strength(e.Pass), d = due(e);
+  const url = e.Url ? (/^https?:\/\//i.test(e.Url) ? e.Url : "https://" + e.Url) : "";
+  const s = sheet(
+    '<div class="phead">' + logoHtml(e, true) + '<div style="flex:1;min-width:0"><h2>' + esc(e.Title) + '</h2><span class="pill">' + esc(e.Category || "Other") + '</span></div>' +
+    '<button class="ib" id="fav" style="color:' + (e.Fav ? "#f5b301" : "#9aa1ad") + '">' + icon("Star", e.Fav ? 'fill="#f5b301"' : "") + '</button></div>' +
+    '<div class="box">' +
+    (e.User ? '<div class="item"><div class="grow"><div class="k">Username / email</div><div class="v">' + esc(e.User) + '</div></div><button class="ib" id="cu">' + icon("Copy") + '</button></div>' : '') +
+    '<div class="item"><div class="grow"><div class="k">Password <span class="pill s' + st + '" style="margin:0 0 0 6px">' + SNAME[st] + '</span></div><div class="v" id="pv" style="font-family:ui-monospace,Menlo,monospace">••••••••••</div></div>' +
+    '<button class="ib" id="eye">' + icon("Eye") + '</button><button class="ib" id="cp">' + icon("Copy") + '</button></div>' +
+    (url ? '<div class="item"><div class="grow"><div class="k">Website</div><div class="v" style="color:var(--blue)">' + esc(e.Url) + '</div></div><a class="ib" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + icon("Open") + '</a></div>' : '') +
+    (e.Totp ? '<div class="item"><div class="grow"><div class="k">2FA code</div><div class="code" id="code">------</div></div><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#e5e7eb" stroke-width="3"/><circle id="arc" cx="18" cy="18" r="15" fill="none" stroke="#2f6bff" stroke-width="3" stroke-dasharray="94.2" transform="rotate(-90 18 18)"/><text id="secs" x="18" y="22" text-anchor="middle" font-size="11" fill="#374151"></text></svg><button class="ib" id="cc">' + icon("Copy") + '</button></div>' : '') +
+    '</div>' +
+    '<div class="box"><div class="item"><div class="grow"><div class="k">Password age</div><div>' + (e.Updated ? "Changed " + age(e.Updated) + " (" + fmtD(e.Updated) + ")" : "Not known") + '</div>' +
+    (e.Remind ? '<div class="small" style="color:' + (d < 0 ? "var(--red)" : d <= 14 ? "var(--amber)" : "var(--muted)") + '">Reminder every ' + e.Remind + ' days · ' + (d < 0 ? "overdue by " + (-d) + " days" : d === 0 ? "due today" : "due in " + d + " days") + '</div>' : '') +
+    (e.History.length ? '<div class="small">' + e.History.length + ' previous password' + (e.History.length > 1 ? "s" : "") + ' saved</div>' : '') + '</div></div>' +
+    (e.Notes ? '<div class="item"><div class="grow"><div class="k">Notes</div><div class="notes">' + esc(e.Notes) + '</div></div></div>' : '') + '</div>' +
+    '<div class="btnrow"><button class="btn" id="ed">Edit</button><button class="btn danger" id="del">Delete</button></div>' +
+    '<p class="small" style="text-align:center">Added ' + fmtD(e.Created) + ' · Edited ' + fmtD(e.Modified) + '</p>');
+  let shown = false;
+  $("#eye", s).onclick = () => { shown = !shown; $("#pv", s).textContent = shown ? e.Pass : "••••••••••"; $("#eye", s).innerHTML = icon(shown ? "EyeOff" : "Eye"); };
+  $("#cp", s).onclick = () => copy(e.Pass, "Password");
+  if ($("#cu", s)) $("#cu", s).onclick = () => copy(e.User, "Username");
+  $("#fav", s).onclick = async () => { e.Fav = !e.Fav; await persist(); renderList(); showEntry(i); };
+  $("#ed", s).onclick = () => editEntry(i);
+  $("#del", s).onclick = async () => { if (!confirm('Delete "' + e.Title + '"?')) return; S.entries.splice(i, 1); await persist(); closeSheets(); renderList(); toast("Deleted"); };
+  if (e.Totp) {
+    const upd = async () => {
+      const c = await totp(e.Totp); const left = 30 - Math.floor(Date.now() / 1000) % 30;
+      const el = $("#code", s); if (!el) return;
+      el.textContent = c ? c.slice(0, 3) + " " + c.slice(3) : "bad key"; $("#secs", s).textContent = left;
+      $("#arc", s).setAttribute("stroke-dashoffset", String(94.2 * (1 - left / 30)));
+    };
+    upd(); S.codeTimer = setInterval(upd, 1000);
+    $("#cc", s).onclick = async () => { const c = await totp(e.Totp); if (c) copy(c, "2FA code"); };
+  }
+}
+function editEntry(i) {
+  const old = i >= 0 ? S.entries[i] : null;
+  const e = old ? JSON.parse(JSON.stringify(old)) : { Title: "", User: "", Pass: "", Url: "", Notes: "", Category: "", Fav: false, Logo: "", Totp: "", Remind: 0, History: [] };
+  const cats = [...new Set(CATS.concat(S.entries.map(x => x.Category).filter(Boolean)))];
+  const s = sheet(
+    '<div class="phead"><div id="lg">' + logoHtml(e, true) + '</div><div style="flex:1"><h2>' + (old ? "Edit login" : "New login") + '</h2>' +
+    '<div class="inrow" style="margin-top:6px;gap:12px;font-size:14px"><button style="color:var(--blue)" id="pick">Choose logo</button>' + '<button style="color:var(--muted)" id="nologo">Auto logo</button></div></div></div>' +
+    '<label class="lb">Name (e.g. Gmail, Bank)</label><input class="in" id="fT" value="' + esc(e.Title) + '">' +
+    '<label class="lb">Category</label><select class="in" id="fC"><option value="">Choose...</option>' + cats.map(c => '<option' + (c === e.Category ? " selected" : "") + '>' + esc(c) + '</option>').join("") + '</select>' +
+    '<label class="lb">Username / email</label><input class="in" id="fU" autocapitalize="off" autocorrect="off" value="' + esc(e.User) + '">' +
+    '<label class="lb">Password</label><div class="inrow"><input class="in" id="fP" type="password" autocapitalize="off" autocorrect="off" value="' + esc(e.Pass) + '"><button class="ib" id="fEye">' + icon("Eye") + '</button></div>' +
+    '<div class="meter" id="meter"><i></i><i></i><i></i></div><div class="small" id="stxt"></div>' +
+    '<div class="inrow" style="margin-top:8px"><button class="btn ghost" id="gen" style="flex:1">Generate strong password</button><select class="in" id="glen" style="width:84px">' + [12, 16, 20, 24, 32].map(n => '<option' + (n === 20 ? " selected" : "") + '>' + n + '</option>').join("") + '</select></div>' +
+    '<label class="lb">Website</label><input class="in" id="fW" type="url" autocapitalize="off" autocorrect="off" value="' + esc(e.Url) + '">' +
+    '<label class="lb">2FA secret key (optional)</label><input class="in" id="fK" autocapitalize="characters" autocorrect="off" value="' + esc(e.Totp) + '"><div class="small" id="ktxt"></div>' +
+    '<label class="lb">Remind me to change it</label><select class="in" id="fR">' + [[0, "Off"], [30, "Every 30 days"], [60, "Every 60 days"], [90, "Every 90 days"], [180, "Every 6 months"], [365, "Every year"]].map(o => '<option value="' + o[0] + '"' + (o[0] === e.Remind ? " selected" : "") + '>' + o[1] + '</option>').join("") + '</select>' +
+    '<label class="toggle"><span>Favourite (top of the list)</span><input type="checkbox" id="fF"' + (e.Fav ? " checked" : "") + '></label>' +
+    '<label class="lb">Notes</label><textarea class="in" id="fN">' + esc(e.Notes) + '</textarea>' +
+    '<div class="btnrow" style="margin-top:16px"><button class="btn ghost" id="cancel">Cancel</button><button class="btn" id="save">Save</button></div>');
+  const fP = $("#fP", s), meter = () => { const v = strength(fP.value); const cols = ["var(--red)", "var(--amber)", "var(--green)"]; s.querySelectorAll("#meter i").forEach((b, k) => b.style.background = fP.value && k <= v ? cols[v] : "#e5e7eb"); $("#stxt", s).textContent = fP.value ? "Strength: " + SNAME[v] : ""; };
+  meter(); fP.oninput = meter;
+  const keyCheck = async () => { const v = $("#fK", s).value.trim(); if (!v) { $("#ktxt", s).textContent = ""; return; } const c = await totp(v); $("#ktxt", s).textContent = c ? "Code now: " + c : "Not a valid key (letters A-Z and numbers 2-7)"; $("#ktxt", s).style.color = c ? "var(--green)" : "var(--red)"; };
+  keyCheck(); $("#fK", s).oninput = keyCheck;
+  $("#fEye", s).onclick = () => { fP.type = fP.type === "password" ? "text" : "password"; };
+  $("#gen", s).onclick = () => { fP.value = newPassword(+$("#glen", s).value, true); fP.type = "text"; meter(); };
+  const relogo = () => { e.Title = $("#fT", s).value; e.Url = $("#fW", s).value; e.Category = $("#fC", s).value; $("#lg", s).innerHTML = logoHtml(e, true); };
+  ["#fT", "#fW", "#fC"].forEach(id => $(id, s).addEventListener("input", relogo));
+  $("#nologo", s).onclick = () => { e.Logo = ""; relogo(); };
+  $("#pick", s).onclick = () => {
+    const f = $("#logopick"); f.value = "";
+    f.onchange = () => {
+      const file = f.files[0]; if (!file) return; const img = new Image(); const url = URL.createObjectURL(file);
+      img.onload = () => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"); const k = Math.min(64 / img.width, 64 / img.height); const w = img.width * k, h = img.height * k; g.imageSmoothingQuality = "high"; g.drawImage(img, (64 - w) / 2, (64 - h) / 2, w, h); e.Logo = c.toDataURL("image/png").split(",")[1]; URL.revokeObjectURL(url); relogo(); };
+      img.onerror = () => toast("That picture could not be read"); img.src = url;
+    };
+    f.click();
+  };
+  $("#cancel", s).onclick = () => old ? showEntry(i) : closeSheets();
+  $("#save", s).onclick = async () => {
+    const title = $("#fT", s).value.trim(); if (!title) { toast("Please type a name"); $("#fT", s).focus(); return; }
+    const k = $("#fK", s).value.trim(); if (k && !(await totp(k))) { toast("The 2FA key is not valid"); return; }
+    const n = now();
+    const ne = { Title: title, User: $("#fU", s).value.trim(), Pass: fP.value, Url: $("#fW", s).value.trim(), Notes: $("#fN", s).value, Category: $("#fC", s).value, Fav: $("#fF", s).checked,
+      Logo: e.Logo || "", Totp: k ? totpSecret(k).replace(/[\s-]/g, "").toUpperCase() : "", Remind: +$("#fR", s).value, Modified: n };
+    if (!old) { ne.Created = n; ne.Updated = n; ne.History = []; S.entries.push(ne); }
+    else {
+      ne.Created = old.Created || old.Updated; ne.History = old.History.slice();
+      if (old.Pass && old.Pass !== ne.Pass) { ne.History.unshift({ Pass: old.Pass, Changed: n }); ne.History = ne.History.slice(0, 10); ne.Updated = n; } else ne.Updated = old.Updated;
+      S.entries[i] = ne;
+    }
+    await persist(); renderList(); showEntry(old ? i : S.entries.length - 1); toast("Saved");
+  };
+}
+async function saveFile() {
+  const text = await sealVault();
+  if (window.PVAndroid) {   // Android app: the phone asks where to save the file
+    window.PVSaved = ok => { if (ok) { prefs.dirty = false; savePrefs(); renderList(); toast("Vault file saved"); } };
+    PVAndroid.saveFile(text); return;
+  }
+  const file = new File([text], "passwords.vault", { type: "application/octet-stream" });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); }
+    else { const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = "passwords.vault"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+    prefs.dirty = false; savePrefs(); renderList(); toast("Vault file saved");
+  } catch (e) { if (e && e.name !== "AbortError") toast("Could not save the file"); }
+}
+function showTools() {
+  const s = sheet('<div class="phead"><h2>Tools</h2></div><div class="box tools">' +
+    '<div class="item" id="tSave"><span class="ib">' + icon("Copy") + '</span><div class="grow"><b>Save vault file</b><div class="small">Copy passwords.vault to Files / OneDrive (for your computer)</div></div></div>' +
+    '<div class="item" id="tOpen"><span class="ib">' + icon("Open") + '</span><div class="grow"><b>Open vault file</b><div class="small">Load the newest passwords.vault from your computer</div></div></div>' +
+    '<div class="item" id="tPw"><span class="ib">' + icon("Key") + '</span><div class="grow"><b>Change master password</b></div></div>' +
+    (bioStatus() !== "none" ? '<div class="item" id="tBio"><span class="ib">' + icon("Finger") + '</span><div class="grow"><b>Unlock with ' + esc(bioName()) + '</b><div class="small">' +
+      (bioOn() ? "On - tap to turn off" : bioStatus() === "ready" ? "Off - tap to turn on" : "Add a fingerprint or face in the phone's Settings first") + '</div></div>' +
+      '<span class="pill" style="background:' + (bioOn() ? "#dcfce7;color:#15803d" : "#f1f5f9;color:#64748b") + '">' + (bioOn() ? "On" : "Off") + '</span></div>' : '') +
+    '<div class="item"><span class="ib">' + icon("Copy") + '</span><div class="grow"><b>Clear copied passwords</b><div class="small">Removes a copied password from the clipboard after this time</div></div><select class="in" id="tClip" style="width:110px">' + [[0, "Never"], [30, "30 sec"], [60, "1 min"], [120, "2 min"]].map(o => '<option value="' + o[0] + '"' + (o[0] === prefs.clipSec ? " selected" : "") + '>' + o[1] + '</option>').join("") + '</select></div>' +
+    '<div class="item"><span class="ib">' + icon("Lock") + '</span><div class="grow"><b>Auto-lock</b><div class="small">Locks when the app is left for this long</div></div><select class="in" id="tLock" style="width:110px">' + [1, 3, 5, 10].map(n => '<option value="' + n + '"' + (n === prefs.lockMin ? " selected" : "") + '>' + n + ' min</option>').join("") + '</select></div>' +
+    (isInstalled() ? '' : '<div class="item" id="tInst"><span class="ib">' + icon("Plus") + '</span><div class="grow"><b>Install on this phone</b><div class="small">Adds the Vault icon to your Home Screen / apps</div></div></div>') +
+    '<div class="item" id="tHelp"><span class="ib">' + icon("Help") + '</span><div class="grow"><b>How it works</b></div></div>' +
+    '<div class="item" id="tLockNow"><span class="ib">' + icon("Lock") + '</span><div class="grow"><b>Lock now</b></div></div></div>' +
+    '<p class="small" style="text-align:center">Password Vault for phones · version 3.1 · offline</p>');
+  $("#tSave", s).onclick = saveFile;
+  $("#tOpen", s).onclick = () => { closeSheets(); pickVaultFile(); };
+  $("#tLock", s).onchange = e => { prefs.lockMin = +e.target.value; savePrefs(); toast("Auto-lock: " + prefs.lockMin + " min"); };
+  $("#tLockNow", s).onclick = lockNow;
+  $("#tHelp", s).onclick = showHelp;
+  if ($("#tInst", s)) $("#tInst", s).onclick = showInstall;
+  $("#tPw", s).onclick = changeMaster;
+  if ($("#tBio", s)) $("#tBio", s).onclick = bioSettings;
+  $("#tClip", s).onchange = e => { prefs.clipSec = +e.target.value; savePrefs(); toast(prefs.clipSec ? "Copied passwords are cleared after " + $("#tClip", s).selectedOptions[0].text : "Copied passwords are not cleared"); };
+}
+function changeMaster() {
+  const s = sheet('<div class="phead"><h2>Change master password</h2></div>' +
+    '<label class="lb">Current master password</label><input class="in" id="o" type="password">' +
+    '<label class="lb">New master password (10+ characters)</label><input class="in" id="n1" type="password">' +
+    '<label class="lb">Type the new one again</label><input class="in" id="n2" type="password">' +
+    '<div class="btnrow" style="margin-top:16px"><button class="btn ghost" id="c">Cancel</button><button class="btn" id="ok">Change</button></div>');
+  $("#c", s).onclick = closeSheets;
+  $("#ok", s).onclick = async () => {
+    const o = $("#o", s).value, a = $("#n1", s).value, b = $("#n2", s).value;
+    if (a.length < 10) return toast("Use at least 10 characters"); if (a !== b) return toast("The new passwords are not the same");
+    busy(true, "Checking..."); await tick();
+    try { await openVault(localStorage.getItem(STORE), o); } catch (e) { busy(false); return toast("Current password is wrong"); }
+    S.salt = rnd(16); S.iter = ITER; const k = await deriveKeys(a, S.salt, S.iter); S.enc = k.enc; S.mac = k.mac;
+    await persist(); busy(false); closeSheets(); renderList();
+    const hadBio = bioOn(); if (hadBio) bioOff();
+    alert("Master password changed on this phone.\n\nTap \"Save vault file\" and copy it to your computer, or the computer will still use the old password." +
+      (hadBio ? "\n\nNext, confirm with your " + bioName() + " so it unlocks with the new password." : ""));
+    if (hadBio) await bioTurnOn(a);
+  };
+}
+function showHelp() {
+  sheet('<div class="phead"><h2>How it works</h2></div><div class="help box" style="padding:4px 16px 12px">' +
+    '<h3>Your vault</h3><p>Your logins are kept on this phone in encrypted form (AES-256). Only your master password opens them. Nothing is sent to the internet.</p>' +
+    '<h3>Same vault as the computer</h3><p>On the computer, the vault is the file <b>passwords.vault</b>. Put it in OneDrive, then here tap <b>Tools &gt; Open vault file</b> and choose it in Files &gt; OneDrive.</p>' +
+    '<h3>Changes made on the phone</h3><p>After adding or changing logins here, tap <b>Save vault file</b>, choose "Save to Files", and replace passwords.vault in the OneDrive folder. Close the program on the computer first.</p><p><b>Change logins in one place at a time</b> (computer OR phone), then copy the file, so nothing is lost.</p>' +
+    '<h3>New user</h3><p>Each person creates their own vault with their own master password. Nobody can open someone else\'s vault without that person\'s master password.</p>' +
+    '<h3>Forgot the master password?</h3><p>There is no reset. Write the master password down and keep it safe.</p>' +
+    '<h3>Auto-lock</h3><p>The vault locks when you leave the app for the time set in Tools, and the screen stays locked until you type the master password (or use your fingerprint / face).</p>' +
+    '<h3>Fingerprint / Face ID</h3><p>Tools &gt; Unlock with fingerprint / face. The phone\'s own sensor protects your master password on this phone only. If a new fingerprint or face is added to the phone, it turns itself off for safety; type the master password and turn it on again. On iPhone this needs iOS 18 or newer.</p>' +
+    '<h3>Logos</h3><p>Well-known sites (Gmail, Facebook, TikTok, Instagram, WhatsApp, YouTube, banks and many more) get their logo by themselves from the name or website. Or tap <b>Choose logo</b> when editing a login to use any picture.</p>' +
+    '<h3>Safety checks</h3><p><b>Weak</b> shows easy-to-guess passwords and <b>Same password</b> shows passwords used for more than one login. Copied passwords are cleared from the clipboard after 30 seconds (change it in Tools).</p></div>');
+}
+
+/* ---------------- install on the phone ---------------- */
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; if (document.querySelector("#installSheet")) showInstall(true); });
+window.addEventListener("appinstalled", () => { installPrompt = null; toast("Installed. Open Vault from your apps."); });
+function isInstalled() { return !!window.PVAndroid || navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches); }
+const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+async function runPrompt() {
+  const p = installPrompt; if (!p) return false;
+  p.prompt(); const r = await p.userChoice; installPrompt = null; closeSheets();
+  if (r && r.outcome === "accepted") toast("Installing... the Vault icon will appear in your apps.");
+  return true;
+}
+async function showInstall(auto) {
+  if (installPrompt && auto !== true) { await runPrompt(); return; }   // Android / Chrome / Edge: real one-tap install
+  if (installPrompt) {
+    const a = sheet('<div class="phead"><div class="appicon" style="width:56px;height:56px;border-radius:14px">' + icon("Lock", 'width="30" height="30" stroke="#fff" stroke-width="2"') + '</div><div><h2>Install Vault</h2><div class="small">Adds the Vault app to your phone. Works offline.</div></div></div>' +
+      '<button class="btn" id="go1" style="background:#16a06a;font-size:18px;padding:16px">\u2B07  Install</button><button class="btn ghost" id="later" style="margin-top:10px">Not now</button>');
+    $("#go1", a).onclick = runPrompt; $("#later", a).onclick = closeSheets;
+    return;
+  }
+  const share = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M12 15V3M8 7l4-4 4 4M5 11v9h14v-9"/></svg>';
+  const step = (n, h) => '<div class="item"><span class="ib" style="background:#2f6bff;color:#fff;font-weight:700">' + n + '</span><div class="grow">' + h + '</div></div>';
+  const s = sheet('<div class="phead"><div class="appicon" style="width:56px;height:56px;border-radius:14px">' + icon("Lock", 'width="30" height="30" stroke="#fff" stroke-width="2"') + '</div><div><h2 id="installSheet">Install Vault</h2><div class="small">Adds an app icon to your phone. Works offline.</div></div></div>' +
+    (isIOS() ?
+      '<div class="box"><div class="item"><div class="grow"><b>Option 1 - Install profile (one Install button)</b><div class="small">Downloads a small install file. Then open Settings and tap Install.</div></div></div>' +
+      '<div class="item"><button class="btn" id="prof">Download install profile</button></div>' +
+      step(1, 'Tap <b>Allow</b>, then <b>Close</b>.') +
+      step(2, 'Open <b>Settings</b> → <b>Profile Downloaded</b> (near the top).') +
+      step(3, 'Tap <b>Install</b> (top right), enter your iPhone passcode, then <b>Install</b> again.') +
+      step(4, 'The <b>Vault</b> icon is now on your Home Screen.') + '</div>' +
+      '<div class="box"><div class="item"><div class="grow"><b>Option 2 - Add to Home Screen</b><div class="small">Must be opened in <b>Safari</b>.</div></div></div>' +
+      step(1, 'Tap the Share button ' + share + ' at the bottom of Safari.') +
+      step(2, 'Scroll down and tap <b>Add to Home Screen</b>.') +
+      step(3, 'Tap <b>Add</b>. Open <b>Vault</b> from the Home Screen.') + '</div>'
+    :
+      '<div class="box">' +
+      step(1, 'Open this page in <b>Chrome</b> (Android) or <b>Edge</b>.') +
+      step(2, 'Tap the menu <b>⋮</b> and choose <b>Install app</b> or <b>Add to Home screen</b>.') +
+      step(3, 'Tap <b>Install</b>. The <b>Vault</b> icon appears in your apps.') + '</div>') +
+    '<p class="small">Your logins stay encrypted on the phone. After installing, open the app from its icon (not from the browser), because the installed app keeps its own vault.</p>' +
+    '<button class="btn ghost" id="closeI">Close</button>');
+  $("#closeI", s).onclick = closeSheets;
+  if ($("#prof", s)) $("#prof", s).onclick = downloadProfile;
+}
+function uuid() { const b = rnd(16); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128; const h = Array.from(b, x => x.toString(16).padStart(2, "0")).join(""); return (h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20)).toUpperCase(); }
+function profileXml(url) {
+  const iconB64 = APPICON.split(",")[1], u1 = uuid(), u2 = uuid(), x = s => esc(s);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict>' +
+    '<key>PayloadContent</key><array><dict>' +
+    '<key>FullScreen</key><true/><key>IsRemovable</key><true/><key>Precomposed</key><true/>' +
+    '<key>Icon</key><data>' + iconB64 + '</data><key>Label</key><string>Vault</string><key>URL</key><string>' + x(url) + '</string>' +
+    '<key>PayloadDisplayName</key><string>Vault app icon</string><key>PayloadDescription</key><string>Adds the Password Vault app to the Home Screen.</string>' +
+    '<key>PayloadIdentifier</key><string>app.passwordvault.webclip.' + u1 + '</string><key>PayloadType</key><string>com.apple.webClip.managed</string>' +
+    '<key>PayloadUUID</key><string>' + u1 + '</string><key>PayloadVersion</key><integer>1</integer></dict></array>' +
+    '<key>PayloadDisplayName</key><string>Password Vault</string><key>PayloadDescription</key><string>Installs the Password Vault app icon. It contains no passwords and changes no settings.</string>' +
+    '<key>PayloadIdentifier</key><string>app.passwordvault.' + u2 + '</string><key>PayloadRemovalDisallowed</key><false/>' +
+    '<key>PayloadType</key><string>Configuration</string><key>PayloadUUID</key><string>' + u2 + '</string><key>PayloadVersion</key><integer>1</integer></dict></plist>\n';
+}
+function downloadProfile() {
+  const url = location.href.split("#")[0].split("?")[0];
+  const blob = new Blob([profileXml(url)], { type: "application/x-apple-aspen-config" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "Password Vault.mobileconfig";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+const APPICON = "data:image/png;base64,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";
+if (!window.PVAndroid && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+/* ---------------- auto-lock ---------------- */
+["touchstart", "keydown", "click", "scroll"].forEach(ev => document.addEventListener(ev, () => { S.lastActive = Date.now(); }, { passive: true }));
+document.addEventListener("visibilitychange", () => {
+  if (!S.enc) { if (!document.hidden && S.locked) setTimeout(() => bioUnlock(true), 350); return; }
+  if (document.hidden) S.hiddenAt = Date.now();
+  else if (S.hiddenAt && Date.now() - S.hiddenAt > prefs.lockMin * 60000) { lockNow(); setTimeout(() => bioUnlock(true), 350); }
+});
+setInterval(() => { if (S.enc && Date.now() - S.lastActive > prefs.lockMin * 60000) lockNow(); }, 5000);
+
+/* ---------------- start ---------------- */
+if (!window.crypto || !crypto.subtle) document.body.innerHTML = '<p style="padding:40px;font-family:sans-serif">This browser cannot run Password Vault. Please open it in Safari.</p>';
+else {
+  showLock();
+  // Fingerprint / Face ID: show the button and ask straight away when the app opens.
+  bioInitWeb().then(() => { if (S.locked && localStorage.getItem(STORE)) { if (bioOn()) showLock("unlock"); setTimeout(() => bioUnlock(true), 300); } });
+  // First time the link is opened in the browser: show the install screen straight away.
+  if (!isInstalled() && !localStorage.getItem("pv.installAsked")) {
+    localStorage.setItem("pv.installAsked", "1");
+    setTimeout(() => showInstall(true), isIOS() ? 400 : 1500);
+  }
+}
+window.PV = { S, openVault, sealVault, totp, strength };   // used by the automated test only
+</script>
+</body>
+</html>
